@@ -140,3 +140,7 @@ Ces fichiers ont été importés **en octets originaux depuis des commits éping
 **À noter :** Kenney propose principalement des assets stylisés ou low-poly. Un GLB authentique n'est pas automatiquement un personnage riggé, un véhicule conduisible, ni un prefab jouable. Les sprites PNG sont des images individuelles, pas forcément des animations intégrales. Les fichiers et vignettes sont authentiques, mais le rendu AAA, le rigging, la physique et l'intégration Gameplay doivent être évalués séparément.
 
 Avec le nouveau volume, l'Asset Store charge 48 fiches à la fois, puis permet d'en afficher davantage sans saturer immédiatement la page. Le catalogue est organisé en 31 regroupements de packs (dont les 5 regroupements historiques).
+
+## STORE.P05b — Dépendances Store hors ligne
+
+Le récepteur annonce `offline-bundle-v1` et accepte l'extension optionnelle du paquet v1 : images de clips PNG vérifiées par SHA-256, métadonnées de pivot, échelle, cadence et slots GLB, limite globale de 25 Mio. Les fichiers sont stockés comme Blobs dans la ressource IndexedDB, en une transaction avec le fichier principal. Réimporter un ancien paquet avec le même asset et la même empreinte conserve l'identifiant et les modifications locales. Les ressources anciennes restent compatibles. L'affichage, les sauvegardes/export Library et l'instanciation Engine de ces dépendances restent à implémenter et tester séparément.
