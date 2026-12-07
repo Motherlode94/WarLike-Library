@@ -33,6 +33,7 @@
 </aside></div>
 <script type="module">
 import {libraryAssets,resourceBytes} from './js/resource-file.js';
+import {makeSpriteAtlas} from './js/sprite-atlas-transfer.js';
 import {createPrefab,readPrefabs,savePrefab,resolvePrefab,exportPrefabPackage} from './js/prefab-studio.js';
 import {inspectVehicleNodes,checkVehicleBindings} from './js/vehicle-rig.js';
 const $=id=>document.getElementById(id);let assets=[],draftId=null,vehicleNodes=[],vehicleSource='';
@@ -136,11 +137,13 @@ async function preparePack(){
  const p=savePrefab(build()),a=assets.find(a=>a.id===p.assetId),ext=a.filename.split('.').pop().toLowerCase();
  if(!((p.mode==='3d'&&ext==='glb')||(p.mode==='2d'&&ext==='png')))throw Error('Le transfert Engine accepte les modèles GLB et sprites PNG.');
  notice('Lecture du modèle GLB et vérification des données…');
- const bytes=new Uint8Array(await resourceBytes(a));if(bytes.length>25*1024*1024||bytes.length<20)throw Error('GLB vide ou supérieur à 25 Mo.');
+ const atlas=p.mode==='2d'?await makeSpriteAtlas(a):null;
+ const bytes=atlas?atlas.bytes:new Uint8Array(await resourceBytes(a));if(bytes.length>25*1024*1024||bytes.length<20)throw Error('GLB vide ou supérieur à 25 Mo.');
  const view=new DataView(bytes.buffer);if(ext==='glb'&&(view.getUint32(0,true)!==0x46546c67||view.getUint32(4,true)!==2||view.getUint32(8,true)!==bytes.length))throw Error('GLB binaire invalide.');if(ext==='png'&&!(bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71&&bytes[4]===13&&bytes[5]===10&&bytes[6]===26&&bytes[7]===10))throw Error('PNG invalide.');
  const sha=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));const sha256=Array.from(sha,b=>b.toString(16).padStart(2,'0')).join('');
  let binary='';for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
  const data=exportPrefabPackage(p.id,readPrefabs(),a);data.binary={encoding:'base64',data:btoa(binary),byteLength:bytes.length,sha256,mime:ext==='png'?'image/png':'model/gltf-binary'};
+ if(atlas){data.spriteAtlas=atlas.descriptor;data.asset.filename='sprite-atlas.png';}
  draftId=p.id;refresh();return {data,p};
 }
 $('download').onclick=async()=>{
@@ -162,9 +165,11 @@ $('directInstall').onclick=async()=>{
   if(event.origin!==ENGINE_ORIGIN||event.source!==receiver||event.data?.channel!==channel||finished)return;
   if(event.data.type==='warlike-engine-ready-v1'){
    if(!payload)return;
+   if(payload.spriteAtlas&&!event.data.capabilities?.includes('sprite-atlas-v1')){notice('Engine doit être mis à jour pour importer toutes les animations.',true);cleanup();return;}
    try{receiver.postMessage({type:'warlike-library-transfer-v1',channel,pack:payload},ENGINE_ORIGIN);notice('Pack envoyé à Engine. Vérification et installation en cours…')}
    catch(e){notice('Transfert impossible : '+e.message,true);cleanup()}
   }else if(event.data.type==='warlike-engine-installed-v1'){
+   if(event.data.ok&&payload?.spriteAtlas&&!event.data.spriteAtlas){notice('Engine n’a pas confirmé les clips animés.',true);cleanup();return;}
    notice(event.data.ok?'Prefab installé dans Engine : '+event.data.name:'Engine a refusé le pack : '+event.data.error,!event.data.ok);cleanup();
   }
  };
