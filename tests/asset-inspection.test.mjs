@@ -30,5 +30,6 @@ test('Library links to the independent provider and receives real files',()=>{
  const html=readFileSync(new URL('index.html',root),'utf8');
  assert.ok(html.includes('https://warlike-asset-stores.pages.dev/'));
  const receiver=readFileSync(new URL('store-import.html',root),'utf8');
- assert.ok(receiver.includes('parseStoreAsset'));assert.ok(receiver.includes('writeMany([record])'));
+ assert.ok(receiver.includes('parseStoreAsset'));assert.ok(receiver.includes('planStoreImport(record,all)'));
+ assert.match(receiver,/if\(plan\.added\|\|plan\.updated\)await writeMany\(\[plan\.record\]\)/);
 });
