@@ -153,5 +153,5 @@ Prefab Studio compose les PNG locaux vérifiés en une planche régulière trans
 
 - Politique de sécurité dans `_headers` : seul le code de ce dépôt s'exécute et aucune requête ne part vers un autre site. Les scripts écrits dans les pages sont autorisés par leur empreinte ; `tests/policy.test.mjs` la recalcule et donne la valeur à reporter quand un de ces scripts change.
 - Le lecteur 3D model-viewer et les polices DM Sans et Manrope ne viennent plus de Google : ils sont dans `vendor/`, licences dans `THIRD_PARTY_NOTICES.md`.
-- Limite connue : un GLB compressé avec Draco ou des textures KTX2 demanderait à model-viewer un décodeur hébergé chez Google, que la politique bloque. Aucun modèle du catalogue n'en a eu besoin lors des essais ; un tel import s'afficherait sans aperçu 3D.
+- Limite connue : un GLB compressé avec Draco ou des textures KTX2 demanderait à model-viewer un décodeur hébergé chez Google, que la politique bloque. Aucun des 189 modèles du catalogue n'utilise ces compressions ; un tel import s'afficherait sans aperçu 3D.
 - Les règles du dépôt sont dans `AGENTS.md`.
