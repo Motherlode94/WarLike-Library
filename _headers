@@ -1,7 +1,11 @@
+# Politique de sécurité : seul le code de ce dépôt s'exécute, bibliothèques et polices comprises (vendor/).
+# Chaque empreinte sha256 autorise un script écrit dans une page ; tests/policy.test.mjs les recalcule et indique
+# la valeur à mettre ici quand un de ces scripts change. 'wasm-unsafe-eval' laisse l'aperçu 3D compiler son décodeur WebAssembly (pas eval). 'unsafe-inline' ne concerne que les styles.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-pLoPK7zKuyYtWIYfNIeldatxuP20c15ls6lsXWQyjIE=' 'sha256-klo5xhRqkeHh+lGGJ48Zpry+EmR7w+Z+5mi++9GK1vQ=' 'sha256-VVZNy+SqRNxUMQpaIqmw7inir78bWHtfCDNq2m1BcnY=' 'sha256-7Vnq1oGUwPe8Jx7ivvz4OmkpuX7Xd7IeRIuy0VpAvGM=' 'sha256-YjKLrllueOOrN9L4zYX38/47hKVGKXJyo4qpxM1a9g0=' 'sha256-I9D4qLsKYX8t3fcrOm3ReYGAMQifH+vy6Mhn6dPcPjE=' 'sha256-/+c87aaRUH+ALL6KXpQ7rV3e3HEzTvEd0eX3vNO7QFE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
 /index.html
   Cache-Control: no-cache
 /js/*

@@ -8,8 +8,8 @@
 <p>Importer les 12 modèles Meshy dans la bibliothèque locale WarLike. Ce module valide les octets GLB, calcule leur SHA-256 et les conserve dans IndexedDB afin que la collection apparaisse dans Library.</p>
 <p class="note">Les modèles ont été générés dans Meshy mais leurs fichiers doivent être téléchargés avant l'importation. Les fichiers restent dans le navigateur : pas de transfert vers GitHub ou un serveur WarLike.</p>
 <div class="toolbar"><strong id="count">0 / 12 GLB installés</strong><label for="assetId">Asset :</label><select id="assetId"></select>
-<button id="importAll" type="button" onclick="document.getElementById('files').click()">Importer un ou plusieurs GLB</button><input id="files" type="file" accept=".glb" multiple hidden>
+<button id="importAll" type="button">Importer un ou plusieurs GLB</button><input id="files" type="file" accept=".glb" multiple hidden>
 </div><div id="status" role="status" aria-live="polite"></div><div class="grid" id="models"></div>
 <script type="module" src="./iron-defiance-import.js"></script>
-<script>const choices=['ID-INF-01','ID-INF-02','ID-INF-03','ID-ARM-01','ID-ARM-02','ID-ARM-03','ID-LOG-01','ID-LOG-02','ID-DRN-01','ID-DRN-02','ID-ENV-01','ID-ENV-02'];const sel=document.getElementById('assetId');for(const id of choices)sel.add(new Option(id,id));</script>
+<script>const choices=['ID-INF-01','ID-INF-02','ID-INF-03','ID-ARM-01','ID-ARM-02','ID-ARM-03','ID-LOG-01','ID-LOG-02','ID-DRN-01','ID-DRN-02','ID-ENV-01','ID-ENV-02'];const sel=document.getElementById('assetId');for(const id of choices)sel.add(new Option(id,id));document.getElementById('importAll').addEventListener('click',()=>document.getElementById('files').click());</script>
 </body></html>

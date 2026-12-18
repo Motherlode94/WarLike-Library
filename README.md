@@ -13,7 +13,7 @@ Bibliothèque créative indépendante de l’écosystème WarLike. Interface en 
 - **469 ressources intégrées** : **189 modèles 3D**, **272 images 2D**, 6 scripts et 2 sons. Parmi elles, **386 véritables fichiers Kenney CC0 supplémentaires** ont été importés en novembre 2026 : 154 GLB avec leurs vignettes WebP, et 232 PNG. Les fichiers sont fournis dans le dépôt et dans le site publié, pas seulement référencés comme liens externes. Les ressources WarLike procédurales sont toujours distinguées des modèles d'origine.
 - Recherche par nom, collection et tags ; filtres par type et modèles animés ; tri, vues grille/liste, favoris, collections et corbeille récupérable.
 - Import multiple et glisser-déposer : GLB embarqués, PNG/JPEG/WebP/GIF, audio, vidéo, scripts et documents. Limite 32 Mo/fichier ; doublons SHA-256 évités.
-- Aperçus images, audio/vidéo, texte et modèles 3D. Le lecteur 3D Google model-viewer 4.1.0 est chargé uniquement à l’ouverture d’un GLB ; il nécessite Internet et WebGL. Les vignettes et téléchargements restent disponibles sans WebGL.
+- Aperçus images, audio/vidéo, texte et modèles 3D. Le lecteur 3D Google model-viewer 4.1.0 est chargé uniquement à l’ouverture d’un GLB ; il est rangé dans `vendor/model-viewer` et ne nécessite que WebGL. Les vignettes et téléchargements restent disponibles sans WebGL.
 - Création de scripts WarScript (.wls), JavaScript (.js), TypeScript (.ts) et C# (.cs) avec modèles de départ. Éditeur avec numéros de lignes, indentation Tab, position du curseur, Ctrl/Cmd+S, protection des changements non enregistrés et téléchargement. Modifier un exemple intégré crée une copie personnelle.
 - Données et fichiers conservés dans IndexedDB dans ce navigateur. Les scripts et fichiers ne sont pas envoyés à un serveur. Sauvegarde JSON incluant les fichiers personnels, restauration validée puis écrite en une transaction. Les ressources intégrées sont référencées dans la sauvegarde et fournies par cette version de l’application.
 
@@ -148,3 +148,10 @@ Le récepteur annonce `offline-bundle-v1` et accepte l'extension optionnelle du 
 ## STORE.P05c — Export des animations natives vers Engine
 
 Prefab Studio compose les PNG locaux vérifiés en une planche régulière transparente et joint `spriteAtlas` au paquet v1, avec séquences, cadence, pivot et échelle. Les clips sont créés à partir des frames réelles, sans accès réseau. Limites : dimensions communes, 4096 px, 1024 cellules, 256 frames/clip, 64 clips, PNG atlas ≤ 1 Mio. Les clips utilisent la cadence disponible (8 FPS si absente, ou durée en secours) et bouclent par défaut ; le comportement reste configurable dans Engine. Les anciens assets statiques suivent le chemin historique. Le transfert direct exige `sprite-atlas-v1` côté Engine ; déployer Engine #629 d'abord. Tests de planification et composition avec Canvas simulé, pas de certification navigateur inter-applications. Le pivot est transporté comme métadonnée, non appliqué automatiquement au Transform.
+
+## Sécurité et vérification — version 0.1.1
+
+- Politique de sécurité dans `_headers` : seul le code de ce dépôt s'exécute et aucune requête ne part vers un autre site. Les scripts écrits dans les pages sont autorisés par leur empreinte ; `tests/policy.test.mjs` la recalcule et donne la valeur à reporter quand un de ces scripts change.
+- Le lecteur 3D model-viewer et les polices DM Sans et Manrope ne viennent plus de Google : ils sont dans `vendor/`, licences dans `THIRD_PARTY_NOTICES.md`.
+- Limite connue : un GLB compressé avec Draco ou des textures KTX2 demanderait à model-viewer un décodeur hébergé chez Google, que la politique bloque. Aucun des 189 modèles du catalogue n'utilise ces compressions ; un tel import s'afficherait sans aperçu 3D.
+- Les règles du dépôt sont dans `AGENTS.md`.
